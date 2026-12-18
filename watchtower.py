@@ -276,9 +276,8 @@ class Watch:
                 t.up = False
 
         if not t.port or not up:
-            if not up:
-                t.status = None
-            return
+            return        # keep the last-known status: comparing against it after an
+                          # outage shows a reboot (STRINGS uptime reset) and app changes
 
         # Host is up and should run STRINGS.
         if st is None:
@@ -292,17 +291,15 @@ class Watch:
 
         old = t.status
         if old:
-            if st.get("agent_uptime_s", 0) < (old.get("agent_uptime_s") or 0):
+            if (st.get("agent_uptime_s") or 0) < (old.get("agent_uptime_s") or 0):
                 ev("strings_restarted")
             if st.get("app") != old.get("app"):
                 ev("app_changed", f"{old.get('app')} -> {st.get('app')}")
             elif st.get("app") and (st.get("pid") != old.get("pid")
-                                    or st.get("app_uptime_s", 0) < (old.get("app_uptime_s") or 0)):
+                                    or (st.get("app_uptime_s") or 0) < (old.get("app_uptime_s") or 0)):
                 ev("app_restarted", f"{st.get('app')} pid {old.get('pid')} -> {st.get('pid')}")
             if st.get("throttled") != old.get("throttled"):
                 ev("throttle", f"{old.get('throttled')} -> {st.get('throttled')}")
-        elif not first:
-            ev("app_seen", str(st.get("app")))
 
         temp = st.get("cpu_temp")
         if temp is not None:
