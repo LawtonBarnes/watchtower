@@ -1,0 +1,14 @@
+[Unit]
+Description=WATCHTOWER fleet watch
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+User=metalshop
+ExecStart=/usr/bin/python3 /opt/watchtower/watchtower.py
+StateDirectory=watchtower
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
