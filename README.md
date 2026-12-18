@@ -36,3 +36,18 @@ sudo systemctl enable --now watchtower
 Targets are built into `watchtower.py`; a `settings.ini` with a
 `[targets]` section (`NAME = ip[:strings_port]`, no port = ping only)
 replaces the list.
+
+## Desk screen (temporary)
+
+`screen.py` draws a status dashboard on the local monitor (tty7, direct
+`/dev/fb0`, 1024x768): this node's health, the USB bus (SDR dongles in green,
+NEW/GONE flags for 10 min after a plug/unplug), install status of the services
+in `[screen] services = ...` (settings.ini, space-separated), the watcher's
+view of the fleet and the latest events. Back/Esc toggles ABOUT.
+Ctrl+Alt+F1 = terminal, Alt+F7 = back.
+
+```
+sudo apt install python3-pygame python3-numpy python3-evdev
+sudo cp /opt/watchtower/watchtower-screen.service /etc/systemd/system/
+sudo systemctl enable --now watchtower-screen
+```

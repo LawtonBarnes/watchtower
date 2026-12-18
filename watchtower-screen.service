@@ -1,0 +1,20 @@
+[Unit]
+Description=WATCHTOWER desk screen (tty7, temporary dashboard)
+After=watchtower.service
+
+[Service]
+User=metalshop
+WorkingDirectory=/opt/watchtower
+ExecStartPre=+/bin/chvt 7
+ExecStart=/usr/bin/python3 /opt/watchtower/screen.py
+TTYPath=/dev/tty7
+TTYReset=yes
+TTYVHangup=yes
+StandardInput=tty-force
+StandardOutput=journal
+StandardError=journal
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
